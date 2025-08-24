@@ -1,0 +1,47 @@
+<div class="container-fluid">
+  <div class="card">
+    <div class="card-header bg-warning">Employee List</div>
+    <div class="card-body">
+      <table class="table table-boardered table-striped">
+        <thead>
+          <th>Sr No</th>
+          <th>Name</th>
+          <th>Phone Number</th>
+          <th>EmailId</th>
+          <th>Joining Date</th>
+          <th>Emp type</th>
+          <th>Department</th>
+          <th>Action</th>
+        </thead>
+        <tbody>
+          @for (item of employeList; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ item.fullName }}</td>
+            <td>{{ item.phone }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.dateOfJoining | date : "dd-MMMM-yy" }}</td>
+            <td>{{ item.employeeType }}</td>
+            <td>
+              {{ item.departmentName }}
+              <br />
+              {{ item.designationName }}
+            </td>
+            <td>
+              <button class="btn btn-success" (click)="OnEdit(item.employeeId)">
+                Edit
+              </button>
+              <button
+                class="btn btn-danger"
+                (click)="OnDelete(item.employeeId)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

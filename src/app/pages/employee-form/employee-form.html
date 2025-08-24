@@ -1,0 +1,173 @@
+<div class="container-fluid">
+  <br />
+  <div class="card">
+    <div class="card-header bg-warning">
+      @if(employeeObj.employeeId==0){New Employee}@else{Edit Employee Details}
+    </div>
+    <div class="card-body">
+      <form>
+        <!-- Name -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="name" class="form-label">Name</label>
+            <input
+              name="fullName"
+              type="text"
+              id="name"
+              class="form-control"
+              placeholder="Name"
+              [(ngModel)]="employeeObj.fullName"
+            />
+          </div>
+        </div>
+
+        <!-- Email + Phone -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="email" class="form-label">Email</label>
+            <input
+              name="email"
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="Email"
+              [(ngModel)]="employeeObj.email"
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="phone" class="form-label">Phone</label>
+            <input
+              name="phone"
+              type="tel"
+              id="phone"
+              class="form-control"
+              placeholder="Phone"
+              [(ngModel)]="employeeObj.phone"
+            />
+          </div>
+        </div>
+
+        <!-- Gender + Date of Joining -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label d-block">Gender</label>
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                id="male"
+                name="gender"
+                value="Male"
+                class="form-check-input"
+                [(ngModel)]="employeeObj.gender"
+              />
+              <label for="male" class="form-check-label">Male</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                id="female"
+                name="gender"
+                value="Female"
+                class="form-check-input"
+                [(ngModel)]="employeeObj.gender"
+              />
+              <label for="female" class="form-check-label">Female</label>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label for="doj" class="form-label">Date of Joining</label>
+            <input
+              name="dateOfJoining"
+              [(ngModel)]="employeeObj.dateOfJoining"
+              type="date"
+              id="doj"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <!-- Department + Designation -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="department" class="form-label">Select Department</label>
+            <select
+              (change)="getDesignation()"
+              name="departmentId"
+              [(ngModel)]="employeeObj.departmentId"
+              id="department"
+              class="form-select"
+            >
+              <option se value="">...Choose Dep</option>
+              <option
+                *ngFor="let dept of deptList$ | async"
+                [value]="dept.departmentId"
+              >
+                {{ dept.departmentName }}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="designation" class="form-label"
+              >Select Designation</label
+            >
+            <select
+              name="designationId"
+              [(ngModel)]="employeeObj.designationId"
+              id="designation"
+              class="form-select"
+            >
+              <option value="">Choose... Designation</option>
+              @for (item of designationList; track $index) {
+              <option [value]="item.designationId">
+                {{ item.designationName }}
+              </option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Employee Type + Salary -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="empType" class="form-label">Select Emp Type</label>
+            <select
+              name="employeeType"
+              [(ngModel)]="employeeObj.employeeType"
+              id="empType"
+              class="form-select"
+            >
+              <option value="">Select Emp Type</option>
+              <option [value]="'Contract'">Contact</option>
+              <option [value]="'Permenant'">Permanenat</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="salary" class="form-label">Salary</label>
+            <input
+              name="salary"
+              type="number"
+              id="salary"
+              class="form-control"
+              placeholder="Salary"
+              [(ngModel)]="employeeObj.salary"
+            />
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="row pt-3">
+          <div class="col-md-8 text-end">
+            <button type="reset" class="btn btn-secondary me-2">Reset</button>
+
+            @if(employeeObj.employeeId==0){
+            <button class="btn btn-success" (click)="OnSaveEmployee()">
+              Save Employee
+            </button>
+            }@else {
+            <button class="btn btn-danger" (click)="OnUpdate()">Update</button>}
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
